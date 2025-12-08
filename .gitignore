@@ -1,0 +1,43 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.vscode/
+.idea/
+*.iml
+xcuserdata/
+*.xcuserstate
+
+# Build Outputs
+build/
+Build/
+dist/
+out/
+target/
+
+# Package Managers
+node_modules/
+.swiftpm/
+.build/
+__pycache__/
+
+# Logs
+*.log
+
+# Cache
+.cache/
+tmp/
+temp/
+
+# Secrets
+.env
+*.key
+*.pem
+*.p12
+
+# Backup / Temp
+*.bak
+*.swp
+*.swo
+*.tmp
