@@ -11,11 +11,7 @@ struct EmptyListView: View {
     @State var animate: Bool = false
     var body: some View {
         
-        ZStack {
-            Rectangle()
-                .fill(
-                    LinearGradient(colors: [.background,.backgroundColor1], startPoint: .topLeading, endPoint: .bottomTrailing)
-                ).ignoresSafeArea(.all)
+        ScrollView {
             VStack {
                 Text("There are no items!")
                     .font(.system(.title, weight: .bold))
@@ -31,16 +27,18 @@ struct EmptyListView: View {
                         .font(.system(.title2,weight: .semibold))
                         .background(
                             Rectangle()
-                                .fill(animate ? Color.purple : Color.blue)
+                                .fill(animate ? Color.accentColor1 : Color.accent)
                                 .frame(width: animate ? 230 : 250,height: animate ? 50 : 60)
                                 .cornerRadius(10)
                         )
-                        .shadow(color: animate ? .purple : .blue, radius: animate ? 10 : 15)
+                        .shadow(color: animate ? .accentColor1 : .accent, radius: animate ? 20 : 15)
                 })
                 .padding(.top, 25)
                 .offset(y: animate ? -7 : 0)
                 
             }
+            .frame(maxWidth: 400)
+            .padding(.top, 100)
             .onAppear(perform:  makeAnimation)
         }
         

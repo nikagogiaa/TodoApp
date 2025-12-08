@@ -20,7 +20,7 @@ struct AddView: View {
                     TextField("Typing something here...", text: $newTodo)
                         .padding(.all)
                         .frame(height: 50)
-                        .background(Color.white)
+                        .background(Color.gray.opacity(0.3))
                         .cornerRadius(10)
                         .padding(.horizontal)
                     Button(action: {
@@ -29,18 +29,17 @@ struct AddView: View {
                         Text("Save")
                             .foregroundStyle(Color.white)
                             .font(.system(size: 25,weight: .bold))
-                            .background(
-                                Rectangle()
-                                    .fill(Color.blue)
-                                    .frame(width: 360,height: 50)
-                                    .cornerRadius(10)
-                            ).disabled(true)
-                    }).alert(isPresented: $showAlert, content: {
+                            .frame(height: 50)
+                            .frame(maxWidth: 360)
+                            .background(Color.accent)
+                            .cornerRadius(10)
+                    })
+                    .alert(isPresented: $showAlert, content: {
                         Alert(title: Text("შეცდომა"),message: Text("თქვენი შეყვანილი ტექსტი უნდა შეიცავდეს მინიმუმ  სამ სიმბოლოს,ახლიდან სცადეთ!✅"),dismissButton: .cancel(Text("OK")))
                     })
                         
                 }
-           }.background(LinearGradient(colors: [.background,.backgroundColor1], startPoint: .topLeading, endPoint: .bottomTrailing))
+           }
            .navigationTitle("Add an Item  🖊️")
         }
     }

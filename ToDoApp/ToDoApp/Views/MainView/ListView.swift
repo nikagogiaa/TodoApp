@@ -14,6 +14,7 @@ struct ListView: View {
             ZStack {
                 if listViewModel.list.isEmpty {
                     EmptyListView()
+                        .transition(AnyTransition.opacity.animation(.easeInOut))
                 } else {
                     List(content: {
                         ForEach(listViewModel.list,content: { item in
@@ -33,13 +34,14 @@ struct ListView: View {
                         })
                     })
                     .scrollContentBackground(.hidden)
-                    .background(LinearGradient(colors: [.background,.backgroundColor1], startPoint: .topLeading, endPoint: .bottomTrailing))
                 }
             }
            .navigationTitle("Todo List 📝")
                 .navigationBarItems(leading: EditButton())
                 .navigationBarItems(trailing: NavigationLink("Add", destination: { AddView()}))
+            
         }
+        
     }
 }
 
